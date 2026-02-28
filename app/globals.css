@@ -1,26 +1,251 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* Palette: tons de azul escuro (azul âncora / azul petróleo) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg-100: #ffffff; /* page background light */
+  --bg-200: #ffffff;
+  --surface: #ffffff;
+  --text: #042539; /* deep blue text */
+  --muted: #5b6b7a;
+  --primary: #023e6b; /* anchor / petrol blue */
+  --primary-600: #012c4a;
+  --accent: #0f6b9e;
+  --card-shadow: 0 8px 30px rgba(2,62,107,0.08);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Keep background white even on devices set to dark mode */
+    --bg-100: #ffffff;
+    --bg-200: #ffffff;
+    --surface: #ffffff;
+    --text: #042539;
+    --muted: #5b6b7a;
+    --primary: #023e6b;
+    --primary-600: #012c4a;
+    --accent: #0f6b9e;
+    --card-shadow: 0 8px 30px rgba(2,62,107,0.08);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Base styling */
+html, body, #__next {
+  height: 100%;
 }
+
+body {
+  background: var(--bg-100);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Strong override to ensure the app background is applied even if other rules try to set black */
+html, body, #__next {
+  background: var(--bg-100) !important;
+  background-color: var(--bg-100) !important;
+}
+
+/* Debug helper: will show if this CSS file is loaded (remove in production) */
+body::after {
+  content: '';
+  display: none;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  padding: 1rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-600) 100%);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--primary-600);
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+}
+
+/* Inputs */
+.input {
+  background: transparent;
+  border: 1px solid rgba(4,37,57,0.08);
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+}
+
+/* Table */
+.table thead th {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* Utilities for the primary color */
+.text-primary { color: var(--primary); }
+.bg-primary-plate { background: linear-gradient(90deg, rgba(2,62,107,0.06), rgba(15,107,158,0.03)); }
+
+/* Header */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.brand-logo {
+  /* Show the logo at a larger, natural size and place it on the white surface.
+     Remove the colored square so the logo sits on the page's white background. */
+  width: auto;
+  height: 64px;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  padding: 0;
+}
+
+.brand-logo img {
+  /* Preserve aspect ratio: make image height match container and allow width to scale */
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  background: var(--surface);
+}
+
+/* Student name background matching page background */
+.student-name {
+  display: inline-block;
+  padding: 0.15rem 0.35rem;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--primary-600) !important;
+  text-decoration: underline;
+  border: 1px solid rgba(4,37,57,0.06);
+}
+.student-name:active,
+.student-name:focus,
+.student-name:hover {
+  filter: brightness(0.98);
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 30, 45, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+.modal {
+  width: 96%;
+  max-width: 860px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: var(--card-shadow);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Align the manual register button to the right */
+.actions-right { display:flex; justify-content:flex-end; }
+
+/* WhatsApp button */
+.btn-whatsapp {
+  background: linear-gradient(180deg,#25D366,#128C7E);
+  color: white;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+
+
+/* Small responsive tweaks */
+@media (min-width: 768px) {
+  .container-max { max-width: 980px; }
+}
+
+/* Dashboard helpers */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 2rem; /* add top margin to separate KPIs from charts */
+}
+.chart-container {
+  height: 220px; /* fixed height so multiple charts fit on one screen */
+  width: 100%;
+}
+
+/* Small icon button used in the dashboard header (download/export) */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-600) 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.btn-icon svg { width: 18px; height: 18px; }
+.btn-icon:focus { outline: 2px solid rgba(2,62,107,0.18); }
+
+/* Dashboard logo spacing */
+.dashboard-logo {
+  margin-right: 2rem; /* increase space to the right of the logo */
+}
+
+
+/* Mobile improvements */
+@media (max-width: 640px) {
+  /* Make modal full screen on mobile for better UX */
+  .modal-overlay { align-items: flex-start; padding-top: 1rem; }
+  .modal { width: 100%; height: 100%; max-width: none; border-radius: 0; padding: 1rem; box-shadow: none; }
+
+  /* Larger touch targets */
+  .btn-primary, .btn-whatsapp { padding: 0.75rem 1rem; font-size: 16px; border-radius: 10px; }
+
+  /* Table -> stacked rows on mobile */
+  table thead { display: none; }
+  table, table tbody, table tr, table td { display: block; width: 100%; }
+  table tbody tr { margin-bottom: 0.75rem; border-bottom: 1px solid rgba(4,37,57,0.06); padding-bottom: 0.5rem; }
+  table tbody td { display: flex; justify-content: space-between; padding: 0.5rem 0; }
+  table tbody td::before { content: attr(data-label); font-weight: 600; color: var(--muted); margin-right: 0.5rem; }
+
+  /* Make action buttons stack or wrap nicely */
+  .p-2.flex { flex-direction: row; gap: 0.5rem; }
+  .p-2.flex button, .p-2.flex a { flex: 1 1 auto; }
+}
+
